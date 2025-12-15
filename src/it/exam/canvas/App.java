@@ -1,6 +1,6 @@
 package it.exam.canvas;
 
-import it.exam.canvas.domain.BaseItem;
+import it.exam.canvas.domain.Membership;
 import it.exam.canvas.manager.Registry;
 import it.exam.canvas.util.InputUtils;
 
@@ -37,8 +37,8 @@ public class App {
             switch (choice) {
                 case 1 -> registry.printPrimary();
                 case 2 -> registry.printSecondary();
-                case 3 -> registry.addTypeAFromInput(sc);
-                case 4 -> registry.addTypeBFromInput(sc);
+                case 3 -> registry.addBasicFromInput(sc);
+                case 4 -> registry.addPremiumFromInput(sc);
                 case 5 -> handleRangeQuery(sc, registry);
                 case 6 -> handleMove(sc, registry);
                 case 7 -> handleRemove(sc, registry);
@@ -52,7 +52,7 @@ public class App {
     private static void handleRangeQuery(Scanner sc, Registry registry) {
         double a = InputUtils.readDouble(sc, "Inserisci primo valore (double): ");
         double b = InputUtils.readDouble(sc, "Inserisci secondo valore (double): ");
-        List<BaseItem> res = registry.getAllWithinRange(a, b);
+        List<Membership> res = registry.getAllWithinRange(a, b);
         if (res.isEmpty()) System.out.println("[Nessun elemento nel range]");
         else res.forEach(System.out::println);
     }

@@ -1,37 +1,50 @@
 package it.exam.canvas.manager;
 
-import it.exam.canvas.domain.BaseItem;
-import it.exam.canvas.domain.TypeA;
-import it.exam.canvas.domain.TypeB;
+import it.exam.canvas.domain.Membership;
+import it.exam.canvas.domain.BasicMembership;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
-/**
- * Registry: gestore generico con due liste (primaria e secondaria),
- * in analogia con "prenotazioni vs completate", "disponibili vs adottate", ecc.
- *
- * NOTA: questo è un canvas. Le implementazioni lasciano TODO o placeholder
- * per facilitare la personalizzazione durante l'esame.
- */
+
 public class Registry {
-    private final List<BaseItem> primary;   // es. reserved/available
-    private final List<BaseItem> secondary; // es. completed/adopted
+    private final List<Membership> activeMembership;   // es. reserved/available
+    private final List<Membership> deactivatedMembership; // es. completed/adopted
 
     public Registry() {
-        this.primary = new ArrayList<>();
-        this.secondary = new ArrayList<>();
+        this.activeMembership = new ArrayList<>();
+        this.deactivatedMembership = new ArrayList<>();
     }
 
-    public List<BaseItem> getPrimary() { return primary; }
-    public List<BaseItem> getSecondary() { return secondary; }
+    public List<Membership> getActiveMembership() { return activeMembership; }
+    public List<Membership> getDeactivatedMembership() { return deactivatedMembership; }
 
     // --- Adders from input
-    public void addTypeAFromInput(Scanner sc) {
+    public void addBasicFromInput(Scanner sc) {
+        // TODO: adegua le richieste ai campi specifici
+        System.out.print("memberName (String): ");
+        String f1 = sc.nextLine().trim();
+        System.out.print("startDate (int): ");
+        String f2 = sc.nextLine().trim();
+        System.out.print("endDate (int): ");
+        int n1 = parseIntSafe(sc);
+        System.out.print("durationMonth[yearmonthday example 20251225: year=2025 month=december(12) day=25] (int): ");
+        int n2 = parseIntSafe(sc);
+        System.out.print("monthlyFee (double): ");
+        double v1 = parseDoubleSafe(sc);
+        System.out.print("isPaid (bool): ");
+        double b1 = parseDoubleSafe(sc);
+        System.out.print("accessHours (String): ");
+        String f3 = sc.nextLine().trim();
+        System.out.print("lockerIncluded (bool): ");
+        String b2 = sc.nextLine().trim();
+        activeMembership.add(new BasicMembership(f1, f2, n2));
+    }
+
+    public void addPremiumFromInput(Scanner sc) {
         // TODO: adegua le richieste ai campi specifici
         System.out.print("field1 (String): ");
         String f1 = sc.nextLine().trim();
@@ -41,33 +54,22 @@ public class Registry {
         int n1 = parseIntSafe(sc);
         System.out.print("value1 (double): ");
         double v1 = parseDoubleSafe(sc);
-        primary.add(new TypeA(f1, f2, n1, v1));
-    }
-
-    public void addTypeBFromInput(Scanner sc) {
-        // TODO: adegua le richieste ai campi specifici
-        System.out.print("flag (true/false): ");
-        boolean flag = parseBooleanSafe(sc);
-        System.out.print("label (String): ");
-        String label = sc.nextLine().trim();
-        System.out.print("extra (double): ");
-        double extra = parseDoubleSafe(sc);
-        primary.add(new TypeB(flag, label, extra));
+        activeMembership.add(new BasicMembership(f1, f2, n1));
     }
 
     // --- Finders
-    public BaseItem findInPrimary(int id) {
-        return primary.stream().filter(it -> it.getId() == id).findFirst().orElse(null);
+    public Membership findInPrimary(int id) {
+        return activeMembership.stream().filter(it -> it.getId() == id).findFirst().orElse(null);
     }
 
-    public BaseItem findInSecondary(int id) {
-        return secondary.stream().filter(it -> it.getId() == id).findFirst().orElse(null);
+    public Membership findInSecondary(int id) {
+        return deactivatedMembership.stream().filter(it -> it.getId() == id).findFirst().orElse(null);
     }
 
     // --- Range query (inclusivo) su rangeKey() (override nelle sottoclassi se serve)
-    public List<BaseItem> getAllWithinRange(double a, double b) {
+    public List<Membership> getAllWithinRange(double a, double b) {
         double min = Math.min(a, b), max = Math.max(a, b);
-        return concat(primary, secondary).stream()
+        return concat(activeMembership, deactivatedMembership).stream()
                 .filter(it -> {
                     double k = it.rangeKey();
                     return k >= min && k <= max;
@@ -78,40 +80,38 @@ public class Registry {
 
     // --- Move/Remove operations
     public boolean moveToSecondary(int id) {
-        BaseItem it = findInPrimary(id);
+        Membership it = findInPrimary(id);
         if (it == null) return false;
-        primary.remove(it);
-        secondary.add(it);
+        activeMembership.remove(it);
+        deactivatedMembership.add(it);
         return true;
     }
 
     public boolean removeFromPrimary(int id) {
-        BaseItem it = findInPrimary(id);
+        Membership it = findInPrimary(id);
         if (it == null) return false;
-        return primary.remove(it);
+        return activeMembership.remove(it);
     }
 
     // --- Print helpers
     public void printPrimary() {
-        if (primary.isEmpty()) {
+        if (activeMembership.isEmpty()) {
             System.out.println("[Vuoto]");
             return;
         }
-        primary.stream().sorted().forEach(System.out::println);
+        activeMembership.stream().sorted().forEach(System.out::println);
     }
 
     public void printSecondary() {
-        if (secondary.isEmpty()) {
+        if (deactivatedMembership.isEmpty()) {
             System.out.println("[Vuoto]");
             return;
         }
-        secondary.stream().sorted().forEach(System.out::println);
+        deactivatedMembership.stream().sorted().forEach(System.out::println);
     }
 
     // --- Seed helper
     public void seedDemo() {
-        primary.add(new TypeA("Alice", "DemoA", 1, 10.5));
-        primary.add(new TypeB(true, "DemoB", 5.0));
     }
 
     // --- Internal utils (minimal, per canvas)

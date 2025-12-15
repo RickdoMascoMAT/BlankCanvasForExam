@@ -9,13 +9,36 @@ package it.exam.canvas.domain;
  *
  * TODO: Personalizza equals/compareTo se vuoi ordinare per altri campi.
  */
-public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
+public abstract class Membership implements Comparable<Membership>, Cloneable {
     private static int UNIQUE = -1; // inizializzato a -1, incrementato in ogni costruttore
 
     private final int id; // assegnato internamente al costruttore
+    private String memberName;
+    private int startDate;
+    private int endDate;
+    private int durationMonth;
+    private double monthlyFee;
+    private boolean isPaid;
 
-    protected BaseItem() {
+
+    protected Membership() {
         this.id = ++UNIQUE; // incrementa e assegna
+        this.memberName = "";
+        this.startDate = 0;
+        this.endDate = 0;
+        this.durationMonth = 0;
+        this.monthlyFee = 0;
+        this.isPaid = false;
+    }
+
+    protected Membership(int id, String memberName, int startDate, int endDate, int durationMonth, double monthlyFee, boolean isPaid) {
+        this.id = id;
+        this.memberName = memberName;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.durationMonth = durationMonth;
+        this.monthlyFee = monthlyFee;
+        this.isPaid = isPaid;
     }
 
     public int getId() {
@@ -31,7 +54,7 @@ public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
     }
 
     @Override
-    public int compareTo(BaseItem other) {
+    public int compareTo(Membership other) {
         // Ordinamento crescente per id (default). TODO: personalizza se serve
         return Integer.compare(this.id, other.id);
     }
@@ -40,7 +63,7 @@ public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        BaseItem that = (BaseItem) obj;
+        Membership that = (Membership) obj;
         return this.id == that.id;
     }
 
@@ -50,9 +73,9 @@ public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
     }
 
     @Override
-    public BaseItem clone() {
+    public Membership clone() {
         try {
-            return (BaseItem) super.clone(); // shallow copy: sufficiente per canvas
+            return (Membership) super.clone(); // shallow copy: sufficiente per canvas
         } catch (CloneNotSupportedException e) {
             throw new AssertionError("Clone not supported", e);
         }
