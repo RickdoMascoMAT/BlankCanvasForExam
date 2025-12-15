@@ -1,0 +1,84 @@
+-------------------------------------------------
+UF06 - Programmazione orientata agli oggetti
+Esame di Programmazione Object Oriented in Java
+Esercitazione di Pratica
+-------------------------------------------------
+
+Gym Membership Management System
+Descrizione:
+
+Si vuole realizzare un semplice programma per la gestione degli abbonamenti (Membership) di una palestra, che gestisce sia abbonamenti base (BasicMembership) che abbonamenti premium (PremiumMembership).
+
+Lo schema delle classi prevede una classe base Membership e due sottoclassi che la estendono.
+
+Una classe Membership generica è caratterizzata dai seguenti attributi privati:
+• Un unique_id di tipo int che rappresenta un identificativo univoco, che sia statico ed inizializzato a -1, e incrementato in ogni costruttore;
+• Un id di tipo int, inizializzato nel costruttore al valore di unique_id dopo che è stato incrementato;
+• Un memberName di tipo String che rappresenta il nome del socio;
+• Un startDate di tipo String che rappresenta la data di inizio abbonamento (e.g. "2024-01-15");
+• Un durationMonths di tipo int che rappresenta la durata dell'abbonamento in mesi;
+• Un monthlyFee di tipo double che rappresenta il costo mensile dell'abbonamento;
+• Un isPaid di tipo boolean che indica se l'abbonamento è stato pagato.
+
+La classe BasicMembership estende la classe Membership con due attributi:
+• accessHours di tipo String che rappresenta la fascia oraria di accesso consentita (e.g. "06:00-14:00", "14:00-22:00");
+• lockerIncluded di tipo boolean che indica se è incluso l'armadietto nello spogliatoio.
+
+La classe PremiumMembership estende la classe Membership con tre attributi:
+• personalTrainerSessions di tipo int che rappresenta il numero di sessioni mensili con personal trainer incluse;
+• spaAccess di tipo boolean che indica se è incluso l'accesso all'area SPA/sauna;
+• nutritionPlan di tipo boolean che indica se è inclusa la consulenza nutrizionale.
+
+La classe Membership implementa sia Comparable che Cloneable (quindi devono essere implementati almeno i metodi equals e compareTo, con libertà di scelta su come ordinare gli oggetti).
+
+Oltre ai costruttori base (ovvero senza argomenti), occorre implementare (anche se il diagramma delle classi non li riporta esplicitamente):
+• costruttori che consentano di inizializzare tutti gli attributi per la rispettiva classe (tranne l'id che è assegnato internamente);
+• metodi per ritornare e per sovrascrivere (getters e setters) i valori delle diverse variabili di istanza (tranne id);
+• il metodo toString per convertire in stringa l'oggetto e per poterlo stampare a video.
+
+Il sistema di gestione degli abbonamenti è visto come una classe (GymManagementSystem) che contiene all'interno due ArrayList di oggetti Membership, che rappresentano rispettivamente gli abbonamenti attivi e gli abbonamenti scaduti/cancellati. Il costruttore inizializza queste due liste in modo che siano vuote.
+
+Per questa classe sono previsti i seguenti metodi (oltre al costruttore o ai costruttori):
+• addBasicMembership che richiede i campi relativi ad un abbonamento base, crea l'oggetto corrispondente BasicMembership e lo inserisce nella lista degli abbonamenti attivi.
+• addPremiumMembership che richiede i campi relativi ad un abbonamento premium, crea l'oggetto corrispondente PremiumMembership e lo inserisce nella lista degli abbonamenti attivi.
+• findActive che riceve come argomento un intero che rappresenta l'id di un abbonamento, cerca nella lista degli abbonamenti attivi un oggetto con quell'id e ritorna l'oggetto. Se non esiste un oggetto con l'id specificato ritorna null.
+• findExpired che riceve come argomento un intero che rappresenta l'id di un abbonamento, cerca nella lista degli abbonamenti scaduti un oggetto con quell'id e ritorna l'oggetto. Se non esiste un oggetto con l'id specificato ritorna null.
+• getAllWithinFee che prende come argomento due valori (fee1, fee2) di tipo double e ritorna tutti gli abbonamenti che hanno un costo mensile (monthlyFee) compreso nei due valori specificati (inclusivo), prendendo elementi sia dalla lista degli abbonamenti attivi che dalla lista degli abbonamenti scaduti.
+• expireMembership che prende come argomento un intero che rappresenta l'id dell'abbonamento da far scadere, rimuove l'oggetto con l'id specificato dalla lista degli abbonamenti attivi e lo aggiunge alla lista degli abbonamenti scaduti, e ritorna true se l'operazione ha avuto successo, false se per qualunque motivo non si riesce a effettuare l'operazione (e.g. l'abbonamento non è presente nella lista degli abbonamenti attivi).
+• cancelMembership che prende come argomento un intero che rappresenta un identificativo di un abbonamento, lo rimuove dalla lista degli abbonamenti attivi, lo aggiunge alla lista degli abbonamenti scaduti, e ritorna true se l'operazione ha avuto successo, false se per qualunque motivo non si riesce a effettuare l'operazione (e.g. l'abbonamento non è presente nella lista degli abbonamenti attivi).
+• markAsPaid che prende come argomento un intero che rappresenta l'id di un abbonamento attivo, imposta il campo isPaid a true per quell'abbonamento, e ritorna true se l'operazione ha avuto successo, false altrimenti.
+• printActive che stampa a video la lista degli abbonamenti attivi.
+• printExpired che stampa a video la lista degli abbonamenti scaduti/cancellati.
+
+Si richiede la realizzazione di un semplice programma che testa le classi sopra elencate fornendo all'utente un menu di scelta della riga di comando sulle possibili azioni che può eseguire. Le scelte dovrebbero essere almeno le seguenti:
+
+1) Mostra la lista degli abbonamenti attivi
+2) Mostra la lista degli abbonamenti scaduti/cancellati
+3) Aggiungi un abbonamento base chiedendo i valori all'utente a terminale
+4) Aggiungi un abbonamento premium chiedendo i valori all'utente a terminale
+5) Stampa lista abbonamenti con costo mensile compreso tra due valori (con i due valori inclusi)
+6) Fai scadere un abbonamento, che chiede l'identificativo univoco dell'abbonamento
+7) Segna un abbonamento come pagato, che chiede l'identificativo univoco dell'abbonamento
+8) Esci dal programma.
+
+Si assuma che il GymManagementSystem sia inizialmente vuoto, o che sia popolato da almeno un BasicMembership e un PremiumMembership inseriti nel main della procedura di test con dati a proprio piacere.
+
+Esempio di dati per il seed iniziale (opzionale):
+• BasicMembership: memberName="Mario Rossi", startDate="2024-01-10", durationMonths=6, monthlyFee=29.90, isPaid=true, accessHours="06:00-14:00", lockerIncluded=true
+• PremiumMembership: memberName="Laura Bianchi", startDate="2024-02-01", durationMonths=12, monthlyFee=79.90, isPaid=false, personalTrainerSessions=4, spaAccess=true, nutritionPlan=true
+
+Consegna:
+Dovete consegnare un archivio (zip, 7z, tar, rar, ...) che contenga tutto il codice Java che avete sviluppato per rispondere ai requisiti sopra elencati.
+
+Se avete tempo, e solo se avete tempo, potete:
+• Documentare il codice con JavaDoc, oppure
+• Fare in modo che la stampa avvenga ordinata secondo quanto specificato dal metodo compareTo realizzato nella classe Membership, oppure
+• Aggiungere un metodo calculateTotalRevenue nel GymManagementSystem che calcola il fatturato totale mensile sommando tutti i monthlyFee degli abbonamenti attivi che sono stati pagati (isPaid == true).
+
+Note aggiuntive:
+- L'ordinamento predefinito suggerito per compareTo potrebbe essere basato sul monthlyFee (dal più economico al più costoso) oppure per nome del socio (alfabetico).
+- Il metodo equals dovrebbe confrontare gli abbonamenti in base all'id univoco.
+- Il metodo clone dovrebbe creare una copia superficiale dell'oggetto (sufficiente per questo esercizio).
+
+-------------------------------------------------
+
