@@ -1,38 +1,59 @@
 package it.exam.canvas.domain;
 
 /**
- * BaseItem: classe base generica per gli esami OOP.
- * - Genera un id univoco autoincrementale (a partire da -1 -> 0 al primo oggetto).
- * - Implementa Comparable e Cloneable (ordinamento e confronto basati sull'id).
- * - Espone un "rangeKey" per ricerche tra due valori: di default usa l'id,
- *   ma le sottoclassi possono override per usare prezzo, età, anno, ecc.
+ * CLASSE BASE GENERICA - Parti standard già implementate!
  *
- * TODO: Personalizza equals/compareTo se vuoi ordinare per altri campi.
+ * TODO: Rinomina questa classe secondo il tuo esame (es: Booking, Animal, Bike, etc.)
+ * TODO: Aggiungi gli attributi specifici del tuo esame dopo basePrice
+ *
+ * PARTI GIÀ IMPLEMENTATE (NON MODIFICARE):
+ * - unique_id statico e id finale
+ * - Implementazione Comparable e Cloneable
+ * - Metodi equals, compareTo, hashCode, clone, toString base
+ * - Metodo rangeKey() per le ricerche
+ *
+ * DA AGGIUNGERE:
+ * - Attributi specifici del tuo esame
+ * - Costruttori con parametri
+ * - Getter e setter per i nuovi attributi
+ * - Override toString() per includere i nuovi attributi
  */
 public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
-    private static int UNIQUE = -1; // inizializzato a -1, incrementato in ogni costruttore
+    // Parti standard - NON MODIFICARE
+    private static int unique_id = -1;
+    private final int id;
 
-    private final int id; // assegnato internamente al costruttore
+    // TODO: Aggiungi qui gli attributi comuni del tuo esame, ad esempio:
+    // private String name;          // nome, title, passengerName, etc.
+    // private String category;      // tipo, breed, region, etc.
+    // private int year;            // anno, age, etc.
+    // private double basePrice;    // prezzo, costo, etc.
 
+    // Costruttore base - NON MODIFICARE
     protected BaseItem() {
-        this.id = ++UNIQUE; // incrementa e assegna
+        this.id = ++unique_id;
     }
 
+    // TODO: Aggiungi costruttore con parametri per inizializzare tutti gli attributi (tranne id)
+
+    // Getter per id - NON MODIFICARE
     public int getId() {
         return id;
     }
 
+    // TODO: Aggiungi getter e setter per tutti gli attributi specifici del tuo esame
+
     /**
-     * Valore chiave per ricerche "between" (inclusivo). Di default: id.
-     * Override nelle sottoclassi per usare attributi come prezzo, età, anno, ecc.
+     * Metodo per ricerche range - Personalizza se necessario
+     * Di default usa l'id, override per usare prezzo, età, anno, etc.
      */
     public double rangeKey() {
-        return this.id;
+        return this.id;  // TODO: Cambia in basePrice, age, year se serve per il tuo esame
     }
 
+    // Implementazioni standard - NON MODIFICARE (funzionano per tutti gli esami)
     @Override
     public int compareTo(BaseItem other) {
-        // Ordinamento crescente per id (default). TODO: personalizza se serve
         return Integer.compare(this.id, other.id);
     }
 
@@ -40,8 +61,8 @@ public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        BaseItem that = (BaseItem) obj;
-        return this.id == that.id;
+        BaseItem baseItem = (BaseItem) obj;
+        return id == baseItem.id;
     }
 
     @Override
@@ -52,7 +73,7 @@ public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
     @Override
     public BaseItem clone() {
         try {
-            return (BaseItem) super.clone(); // shallow copy: sufficiente per canvas
+            return (BaseItem) super.clone();
         } catch (CloneNotSupportedException e) {
             throw new AssertionError("Clone not supported", e);
         }
@@ -60,8 +81,14 @@ public abstract class BaseItem implements Comparable<BaseItem>, Cloneable {
 
     @Override
     public String toString() {
-        // TODO: Le sottoclassi dovrebbero estendere questa rappresentazione con i propri campi
-        return getClass().getSimpleName() + "{id=" + id + "}";
+        return getClass().getSimpleName() + "{id=" + id +
+               // TODO: Aggiungi qui i tuoi attributi specifici, es:
+               // ", name='" + name + "'" +
+               // ", category='" + category + "'" +
+               // ", year=" + year +
+               // ", basePrice=" + basePrice +
+               "}";
     }
 }
+
 

@@ -1,59 +1,73 @@
 package it.exam.canvas.domain;
 
 /**
- * TypeA: esempio di sottoclasse per il canvas.
- * Sostituisci i campi con quelli richiesti (es. nome, prezzo, età, ecc.).
+ * PRIMA SOTTOCLASSE - Template facile da usare
+ *
+ * TODO: Rinomina questa classe secondo il tuo esame (es: DomesticBooking, Dog, Libro, MuscolarBike, etc.)
+ * TODO: Estende BaseItem
+ *
+ * ESEMPI DI ATTRIBUTI SPECIFICI DA AGGIUNGERE:
+ *
+ * Per Sistema Prenotazioni Voli:
+ * - boolean baggageIncluded
+ * - String region (es: North, Center, South)
+ *
+ * Per Centro Adozioni:
+ * - boolean trained (addestrato)
+ * - String size (es: small, medium, large)
+ *
+ * Per Biblioteca:
+ * - String ISBN
+ * - int DOI
+ *
+ * Per Concessionario:
+ * - String VIN
+ * - String marca, modello
+ * - int chilometraggio
  */
 public class TypeA extends BaseItem {
-    // TODO: rinomina/aggiungi campi secondo il tema dell'esame
-    private String field1; // es. passengerName / name / titolo
-    private String field2; // es. departureAirport / breed / autore
-    private int number1;   // es. age / year / priority
-    private double value1; // es. basePrice / cost / price
+    // TODO: Dichiara qui gli attributi specifici, esempi:
+    // private boolean baggageIncluded;  // per voli domestici
+    // private String region;            // per voli domestici
 
+    // private boolean trained;          // per cani
+    // private String size;              // per cani
+
+    // private String ISBN;              // per libri
+    // private int DOI;                  // per libri
+
+    // TODO: Implementa costruttore base che chiama super()
     public TypeA() {
         super();
-        // default placeholder
-        this.field1 = "";
-        this.field2 = "";
-        this.number1 = 0;
-        this.value1 = 0.0;
+        // TODO: Inizializza attributi specifici con valori di default
     }
 
-    public TypeA(String field1, String field2, int number1, double value1) {
-        super();
-        this.field1 = field1;
-        this.field2 = field2;
-        this.number1 = number1;
-        this.value1 = value1;
-    }
+    // TODO: Implementa costruttore con parametri
+    // public TypeA(parametri base classe, parametri specifici) {
+    //     super(parametri base classe);
+    //     this.attributoSpecifico1 = attributoSpecifico1;
+    //     this.attributoSpecifico2 = attributoSpecifico2;
+    // }
 
-    // Getter/Setter - modifica secondo necessità
-    public String getField1() { return field1; }
-    public void setField1(String field1) { this.field1 = field1; }
+    // TODO: Implementa getter e setter per gli attributi specifici
+    // public boolean isBaggageIncluded() { return baggageIncluded; }
+    // public void setBaggageIncluded(boolean baggageIncluded) { this.baggageIncluded = baggageIncluded; }
+    // public String getRegion() { return region; }
+    // public void setRegion(String region) { this.region = region; }
 
-    public String getField2() { return field2; }
-    public void setField2(String field2) { this.field2 = field2; }
+    // TODO: Override toString() per includere i nuovi campi
+    // @Override
+    // public String toString() {
+    //     return super.toString().replace("}", "") +
+    //            ", baggageIncluded=" + baggageIncluded +
+    //            ", region='" + region + "'" +
+    //            "}";
+    // }
 
-    public int getNumber1() { return number1; }
-    public void setNumber1(int number1) { this.number1 = number1; }
-
-    public double getValue1() { return value1; }
-    public void setValue1(double value1) { this.value1 = value1; }
-
-    @Override
-    public double rangeKey() {
-        // Usa value1 come chiave per ricerche tra due valori (e.g. prezzo)
-        return this.value1;
-    }
-
-    @Override
-    public String toString() {
-        return super.toString() +
-                " [field1=" + field1 +
-                ", field2=" + field2 +
-                ", number1=" + number1 +
-                ", value1=" + value1 + "]";
-    }
+    // TODO: Override rangeKey() se necessario per ricerche specifiche
+    // @Override
+    // public double rangeKey() {
+    //     return super.rangeKey(); // o return attributoSpecificoPerRicerca;
+    // }
 }
 

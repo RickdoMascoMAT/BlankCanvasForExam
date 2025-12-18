@@ -3,145 +3,151 @@ package it.exam.canvas.manager;
 import it.exam.canvas.domain.BaseItem;
 import it.exam.canvas.domain.TypeA;
 import it.exam.canvas.domain.TypeB;
-
+import it.exam.canvas.util.InputUtils;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
 /**
- * Registry: gestore generico con due liste (primaria e secondaria),
- * in analogia con "prenotazioni vs completate", "disponibili vs adottate", ecc.
+ * CLASSE MANAGER/REGISTRY - Parti standard già implementate!
  *
- * NOTA: questo è un canvas. Le implementazioni lasciano TODO o placeholder
- * per facilitare la personalizzazione durante l'esame.
+ * TODO: Rinomina questa classe secondo il tuo esame (es: ReservationSystem, AdoptionCenter, etc.)
+ *
+ * PARTI GIÀ IMPLEMENTATE (NON MODIFICARE):
+ * - Due ArrayList (primary e secondary)
+ * - Costruttore che inizializza le liste vuote
+ * - Tutti i metodi standard che si ripetono in ogni esame
+ * - Metodi di input con validazione
+ *
+ * DA PERSONALIZZARE:
+ * - I metodi addTypeAFromInput e addTypeBFromInput per i tuoi attributi specifici
+ * - Il metodo seedDemo per i dati di esempio
  */
 public class Registry {
-    private final List<BaseItem> primary;   // es. reserved/available
-    private final List<BaseItem> secondary; // es. completed/adopted
+    // Liste standard - NON MODIFICARE
+    private final List<BaseItem> primary;   // Lista primaria (es: reserved, available, biblioteca)
+    private final List<BaseItem> secondary; // Lista secondaria (es: completed, adopted, servizi erogati)
 
+    // Costruttore standard - NON MODIFICARE
     public Registry() {
         this.primary = new ArrayList<>();
         this.secondary = new ArrayList<>();
     }
 
-    public List<BaseItem> getPrimary() { return primary; }
-    public List<BaseItem> getSecondary() { return secondary; }
-
-    // --- Adders from input
-    public void addTypeAFromInput(Scanner sc) {
-        // TODO: adegua le richieste ai campi specifici
-        System.out.print("field1 (String): ");
-        String f1 = sc.nextLine().trim();
-        System.out.print("field2 (String): ");
-        String f2 = sc.nextLine().trim();
-        System.out.print("number1 (int): ");
-        int n1 = parseIntSafe(sc);
-        System.out.print("value1 (double): ");
-        double v1 = parseDoubleSafe(sc);
-        primary.add(new TypeA(f1, f2, n1, v1));
+    // Getter standard - NON MODIFICARE
+    public List<BaseItem> getPrimary() {
+        return primary;
     }
 
-    public void addTypeBFromInput(Scanner sc) {
-        // TODO: adegua le richieste ai campi specifici
-        System.out.print("flag (true/false): ");
-        boolean flag = parseBooleanSafe(sc);
-        System.out.print("label (String): ");
-        String label = sc.nextLine().trim();
-        System.out.print("extra (double): ");
-        double extra = parseDoubleSafe(sc);
-        primary.add(new TypeB(flag, label, extra));
+    public List<BaseItem> getSecondary() {
+        return secondary;
     }
 
-    // --- Finders
-    public BaseItem findInPrimary(int id) {
-        return primary.stream().filter(it -> it.getId() == id).findFirst().orElse(null);
+    // Metodi di ricerca standard - NON MODIFICARE (funzionano per tutti gli esami)
+    public BaseItem findPrimary(int id) {
+        return primary.stream().filter(item -> item.getId() == id).findFirst().orElse(null);
     }
 
-    public BaseItem findInSecondary(int id) {
-        return secondary.stream().filter(it -> it.getId() == id).findFirst().orElse(null);
+    public BaseItem findSecondary(int id) {
+        return secondary.stream().filter(item -> item.getId() == id).findFirst().orElse(null);
     }
 
-    // --- Range query (inclusivo) su rangeKey() (override nelle sottoclassi se serve)
-    public List<BaseItem> getAllWithinRange(double a, double b) {
-        double min = Math.min(a, b), max = Math.max(a, b);
-        return concat(primary, secondary).stream()
-                .filter(it -> {
-                    double k = it.rangeKey();
-                    return k >= min && k <= max;
+    public List<BaseItem> getAllWithinRange(double val1, double val2) {
+        double min = Math.min(val1, val2);
+        double max = Math.max(val1, val2);
+
+        List<BaseItem> allItems = new ArrayList<>();
+        allItems.addAll(primary);
+        allItems.addAll(secondary);
+
+        return allItems.stream()
+                .filter(item -> {
+                    double key = item.rangeKey();
+                    return key >= min && key <= max;
                 })
-                .sorted() // rispetta compareTo del BaseItem/sottoclasse
+                .sorted()
                 .collect(Collectors.toList());
     }
 
-    // --- Move/Remove operations
     public boolean moveToSecondary(int id) {
-        BaseItem it = findInPrimary(id);
-        if (it == null) return false;
-        primary.remove(it);
-        secondary.add(it);
+        BaseItem item = findPrimary(id);
+        if (item == null) return false;
+        primary.remove(item);
+        secondary.add(item);
         return true;
     }
 
     public boolean removeFromPrimary(int id) {
-        BaseItem it = findInPrimary(id);
-        if (it == null) return false;
-        return primary.remove(it);
+        BaseItem item = findPrimary(id);
+        if (item == null) return false;
+        return primary.remove(item);
     }
 
-    // --- Print helpers
+    // Metodi di stampa standard - NON MODIFICARE
     public void printPrimary() {
         if (primary.isEmpty()) {
-            System.out.println("[Vuoto]");
+            System.out.println("[Lista primaria vuota]");
             return;
         }
+        System.out.println("=== Lista Primaria ===");
         primary.stream().sorted().forEach(System.out::println);
     }
 
     public void printSecondary() {
         if (secondary.isEmpty()) {
-            System.out.println("[Vuoto]");
+            System.out.println("[Lista secondaria vuota]");
             return;
         }
+        System.out.println("=== Lista Secondaria ===");
         secondary.stream().sorted().forEach(System.out::println);
     }
 
-    // --- Seed helper
+    // TODO: Personalizza questi metodi secondo gli attributi del tuo esame
+    public void addTypeAFromInput(Scanner sc) {
+        System.out.println("=== Aggiunta TypeA ===");
+        // TODO: Richiedi input per tutti gli attributi della classe base + TypeA
+        // Esempio per sistema prenotazioni:
+        // String passengerName = InputUtils.readString(sc, "Nome passeggero: ");
+        // String departureAirport = InputUtils.readString(sc, "Aeroporto partenza: ");
+        // String arrivalAirport = InputUtils.readString(sc, "Aeroporto arrivo: ");
+        // String date = InputUtils.readString(sc, "Data (YYYY-MM-DD): ");
+        // double basePrice = InputUtils.readDouble(sc, "Prezzo base: ");
+        // boolean baggageIncluded = InputUtils.readBoolean(sc, "Bagaglio incluso (true/false): ");
+        // String region = InputUtils.readString(sc, "Regione: ");
+
+        // TypeA typeA = new TypeA(parametri...);
+        // primary.add(typeA);
+
+        System.out.println("TODO: Implementa addTypeAFromInput");
+    }
+
+    public void addTypeBFromInput(Scanner sc) {
+        System.out.println("=== Aggiunta TypeB ===");
+        // TODO: Richiedi input per tutti gli attributi della classe base + TypeB
+        // Esempio per sistema prenotazioni:
+        // String passengerName = InputUtils.readString(sc, "Nome passeggero: ");
+        // String departureAirport = InputUtils.readString(sc, "Aeroporto partenza: ");
+        // String arrivalAirport = InputUtils.readString(sc, "Aeroporto arrivo: ");
+        // String date = InputUtils.readString(sc, "Data (YYYY-MM-DD): ");
+        // double basePrice = InputUtils.readDouble(sc, "Prezzo base: ");
+        // String passportNumber = InputUtils.readString(sc, "Numero passaporto: ");
+        // double borderTax = InputUtils.readDouble(sc, "Tassa di frontiera: ");
+        // boolean visaRequired = InputUtils.readBoolean(sc, "Visto richiesto (true/false): ");
+
+        // TypeB typeB = new TypeB(parametri...);
+        // primary.add(typeB);
+
+        System.out.println("TODO: Implementa addTypeBFromInput");
+    }
+
+    // TODO: Personalizza con dati di esempio per il tuo esame
     public void seedDemo() {
-        primary.add(new TypeA("Alice", "DemoA", 1, 10.5));
-        primary.add(new TypeB(true, "DemoB", 5.0));
-    }
-
-    // --- Internal utils (minimal, per canvas)
-    private static int parseIntSafe(Scanner sc) {
-        while (true) {
-            String s = sc.nextLine().trim();
-            try { return Integer.parseInt(s); } catch (NumberFormatException e) { System.out.print("Inserisci un intero valido: "); }
-        }
-    }
-
-    private static double parseDoubleSafe(Scanner sc) {
-        while (true) {
-            String s = sc.nextLine().trim();
-            try { return Double.parseDouble(s); } catch (NumberFormatException e) { System.out.print("Inserisci un double valido: "); }
-        }
-    }
-
-    private static boolean parseBooleanSafe(Scanner sc) {
-        while (true) {
-            String s = sc.nextLine().trim().toLowerCase();
-            if (Objects.equals(s, "true") || Objects.equals(s, "t") || Objects.equals(s, "yes") || Objects.equals(s, "y") || Objects.equals(s, "1")) return true;
-            if (Objects.equals(s, "false") || Objects.equals(s, "f") || Objects.equals(s, "no") || Objects.equals(s, "n") || Objects.equals(s, "0")) return false;
-            System.out.print("Inserisci true/false (y/n): ");
-        }
-    }
-
-    private static <T> List<T> concat(List<T> a, List<T> b) {
-        List<T> res = new ArrayList<>(a.size() + b.size());
-        res.addAll(a); res.addAll(b);
-        return res;
+        System.out.println("TODO: Aggiungi alcuni elementi di esempio alla lista primaria");
+        // Esempio per sistema prenotazioni:
+        // primary.add(new TypeA("Mario Rossi", "FCO", "MXP", "2025-04-15", 150.0, true, "Centro"));
+        // primary.add(new TypeB("Anna Verdi", "FCO", "JFK", "2025-05-20", 800.0, "AB1234567", 50.0, true));
     }
 }
+
 

@@ -1,44 +1,75 @@
 package it.exam.canvas.domain;
 
 /**
- * TypeB: seconda sottoclasse per il canvas.
- * Sostituisci/espandi i campi con quelli del tuo esercizio (es. baggageIncluded, region, ecc.).
+ * SECONDA SOTTOCLASSE - Template facile da usare
+ *
+ * TODO: Rinomina questa classe secondo il tuo esame (es: InternationalBooking, Cat, Fumetto, EBike, etc.)
+ * TODO: Estende BaseItem
+ *
+ * ESEMPI DI ATTRIBUTI SPECIFICI DA AGGIUNGERE:
+ *
+ * Per Sistema Prenotazioni Voli:
+ * - String passportNumber
+ * - double borderTax
+ * - boolean visaRequired
+ *
+ * Per Centro Adozioni:
+ * - boolean indoor (vive in casa)
+ * - boolean longHair (pelo lungo)
+ *
+ * Per Biblioteca:
+ * - String tipologia (es: Fantascienza, Marvel, Manga)
+ *
+ * Per Concessionario:
+ * - String additionalFeatures
+ * - boolean certified
  */
 public class TypeB extends BaseItem {
-    // TODO: rinomina/aggiungi campi specifici
-    private boolean flag;   // es. baggageIncluded / vaccinated / visaRequired
-    private String label;   // es. region / size / passportNumber
-    private double extra;   // es. borderTax / materialCost / cableCost
+    // TODO: Dichiara qui gli attributi specifici, esempi:
+    // private String passportNumber;    // per voli internazionali
+    // private double borderTax;         // per voli internazionali
+    // private boolean visaRequired;     // per voli internazionali
 
+    // private boolean indoor;           // per gatti
+    // private boolean longHair;         // per gatti
+
+    // private String tipologia;         // per fumetti
+
+    // TODO: Implementa costruttore base che chiama super()
     public TypeB() {
         super();
-        this.flag = false;
-        this.label = "";
-        this.extra = 0.0;
+        // TODO: Inizializza attributi specifici con valori di default
     }
 
-    public TypeB(boolean flag, String label, double extra) {
-        super();
-        this.flag = flag;
-        this.label = label;
-        this.extra = extra;
-    }
+    // TODO: Implementa costruttore con parametri
+    // public TypeB(parametri base classe, parametri specifici) {
+    //     super(parametri base classe);
+    //     this.attributoSpecifico1 = attributoSpecifico1;
+    //     this.attributoSpecifico2 = attributoSpecifico2;
+    // }
 
-    public boolean isFlag() { return flag; }
-    public void setFlag(boolean flag) { this.flag = flag; }
+    // TODO: Implementa getter e setter per gli attributi specifici
+    // public String getPassportNumber() { return passportNumber; }
+    // public void setPassportNumber(String passportNumber) { this.passportNumber = passportNumber; }
+    // public double getBorderTax() { return borderTax; }
+    // public void setBorderTax(double borderTax) { this.borderTax = borderTax; }
+    // public boolean isVisaRequired() { return visaRequired; }
+    // public void setVisaRequired(boolean visaRequired) { this.visaRequired = visaRequired; }
 
-    public String getLabel() { return label; }
-    public void setLabel(String label) { this.label = label; }
+    // TODO: Override toString() per includere i nuovi campi
+    // @Override
+    // public String toString() {
+    //     return super.toString().replace("}", "") +
+    //            ", passportNumber='" + passportNumber + "'" +
+    //            ", borderTax=" + borderTax +
+    //            ", visaRequired=" + visaRequired +
+    //            "}";
+    // }
 
-    public double getExtra() { return extra; }
-    public void setExtra(double extra) { this.extra = extra; }
-
-    @Override
-    public String toString() {
-        return super.toString() +
-                " [flag=" + flag +
-                ", label=" + label +
-                ", extra=" + extra + "]";
-    }
+    // TODO: Override rangeKey() se necessario per ricerche specifiche
+    // @Override
+    // public double rangeKey() {
+    //     return super.rangeKey(); // o return attributoSpecificoPerRicerca;
+    // }
 }
 

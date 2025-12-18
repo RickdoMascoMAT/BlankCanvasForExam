@@ -1,0 +1,324 @@
+Flight Reservation System
+Description:
+We want to create a simple program that simulates a flight reservation system. The system manages bookings (Booking), which are distinguished into domestic bookings (DomesticBooking) and international bookings (InternationalBooking). A generic booking (Booking) is characterized by the following (private) attributes:
+• A unique_id of type int that represents a unique identifier, which is static and initialized to -1, and incremented in each constructor;
+• An id of type int, initialized in the constructor to the value of unique_id after it has been incremented;
+• A passengerName of type String that represents the passenger’s name;
+• A departureAirport of type String that represents the departure airport code;
+• An arrivalAirport of type String that represents the arrival airport code;
+• A date of type String that represents the date of the flight (e.g. "2025-04-12");
+• A basePrice of type double that represents the base price of the ticket.
+The DomesticBooking class extends the Booking class with the following attributes:
+• baggageIncluded of type boolean that indicates whether checked baggage is included in the ticket;
+• region of type String that represents the geographical region of the flight (e.g. North, Center, South, Islands).
+The InternationalBooking class extends the Booking class with three attributes:
+• passportNumber of type String that represents the passport number of the passenger;
+• borderTax of type double that represents an additional border tax for the international flight;
+• visaRequired of type boolean that indicates whether a visa is required for this flight.
+The Booking class implements both Comparable and Cloneable (so at least the methods equals and compareTo must be implemented, with freedom of choice on how to order the objects). In addition to the basic constructor (without arguments), it is necessary to implement (even if the class diagram does not explicitly report them):
+• constructors that allow you to initialize all attributes for the respective class (except the id which is internally assigned);
+• methods for returning and overwriting (getters and setters) the values of the different instance variables (except id);
+• the toString method to convert the object into a string and to be able to print it on the screen.
+The reservation system is seen as a class (ReservationSystem) that contains two ArrayLists of Booking objects, which represent the bookings that are still reserved (not yet completed) and the bookings already completed, respectively. The constructor initializes these two lists so that they are empty. The following methods are provided for this class (in addition to the constructor or constructors):
+• addDomesticBooking which asks for the fields related to a domestic booking, creates the corresponding DomesticBooking object and inserts it in the list of reserved bookings.
+• addInternationalBooking which asks for the fields related to an international booking, creates the corresponding InternationalBooking object and inserts it in the list of reserved bookings.
+• findReserved which receives as an argument an integer representing the id of a booking, searches the list of reserved bookings for an object with that id and returns the object. If there is no object with the specified id, it returns null.
+• findCompleted which receives as an argument an integer representing the id of a booking, searches the list of completed bookings for an object with that id and returns the object. If there is no object with the specified id, it returns null.
+• getAllWithinPrice which takes as an argument two prices (price1, price2) and returns all the bookings that have a base price within the two specified values (inclusive), taking elements from both the list of reserved bookings and the list of completed bookings.
+• completeBooking which takes as an argument an integer representing the id of the booking to be completed, removes the object with the specified id from the list of reserved bookings and adds it to the list of completed bookings, and returns true if the operation was
+successful, false if for any reason it is not possible to perform the operation (e.g. the booking is not present in the list of reserved bookings).
+• cancelBooking which takes as an argument an integer that represents an identifier of a booking, removes it from the list of reserved bookings, and returns true if the operation was successful, false if for any reason it is not possible to perform the operation (e.g. the booking is not present in the list of reserved bookings).
+• printReserved which prints on the screen the list of reserved bookings.
+• printCompleted which prints on the screen the list of completed bookings.
+It is required to create a simple program that tests the classes listed above by providing the user with a command-line menu on the possible actions that can be performed. The choices should be at least the following:
+1) Show the list of reserved bookings
+2) Show the list of completed bookings
+3) Add a domestic booking by asking the user for the values at the terminal
+4) Add an international booking by asking the user for the values at the terminal
+5) Print list of bookings with base price included in two values (with the two values included)
+6) Complete a booking, which asks for the unique identifier of the booking to be completed
+7) Cancel a booking, which asks for the unique identifier of the booking to be cancelled
+8) Exit the program.
+Assume that the ReservationSystem is initially empty, or that it is populated by at least one DomesticBooking and one InternationalBooking inserted in the main of the test procedure with data of your choice.
+Delivery
+You must deliver an archive (zip, 7z, tar, rar, ...) that contains all the Java code that you have developed to meet the requirements listed above.
+If you have time, and only if you have time, you can
+• Document the code with JavaDoc, or
+• Make sure that the printing is ordered according to what is specified by the compareTo method made in the Booking class.
+
+----
+Pet Adoption Center
+Description:
+We want to create a simple program for the management of animals in a pet adoption center. The animals (Animal) are distinguished into dogs (Dog) and cats (Cat). The class schema is similar to the previous exams.
+A generic animal (Animal) is characterized by the following (private) attributes:
+• A unique_id of type int that represents a unique identifier, which is static and initialized to -1, and incremented in each constructor.
+• An id of type int, initialized in the constructor to the value of unique_id after it has been incremented;
+• A name of type String, representing the name of the animal;
+• An age of type int, representing the age of the animal in years;
+• A breed of type String, representing the breed of the animal;
+• A vaccinated of type boolean, representing whether the animal is vaccinated or not.
+The Dog class extends the Animal class with two attributes:
+• trained of type boolean, which represents whether the dog has been trained;
+• size of type String, which represents the size of the dog (e.g. small, medium, large).
+The Cat class extends the Animal class with two attributes:
+• indoor of type boolean, which represents whether the cat lives mainly indoors;
+• longHair of type boolean, which indicates whether the cat has long hair.
+The Animal class implements both Comparable and Cloneable (so at least the methods equals and compareTo must be implemented, with freedom of choice on how to order the objects). In addition to the basic constructor (without arguments), it is necessary to implement (even if the class diagram does not explicitly report them):
+• constructors that allow you to initialize all attributes for the respective class (except the id which is internally assigned);
+• methods for returning and overwriting (getters and setters) the values of the different instance variables (except id);
+• the toString method to convert the object into a string and to be able to print it on the screen.
+The pet adoption center is seen as a class (AdoptionCenter) that contains two ArrayLists of Animal objects, which represent the animals available for adoption and the animals already adopted, respectively. The constructor initializes these two lists so that they are empty. The following methods are provided for this class (in addition to the constructor or constructors):
+• addDog which asks for the fields related to a dog, creates the corresponding Dog object and inserts it in the list of animals available for adoption.
+• addCat which asks for the fields related to a cat, creates the corresponding Cat object and inserts it in the list of animals available for adoption.
+• findAvailable which receives as an argument an integer representing the id of an animal, searches the list of animals available for adoption for an object with that id and returns the object. If there is no object with the specified id, it returns null.
+• findAdopted which receives as an argument an integer representing the id of an animal, searches the list of adopted animals for an object with that id and returns the object. If there is no object with the specified id, it returns null.
+• getAllWithinAge which takes as an argument two ages (age1, age2) and returns all the animals that have an age within the two specified values (inclusive), taking elements from both the list of animals available for adoption and the list of already adopted animals.
+• adoptAnimal which takes as an argument an integer representing the id of the animal to be adopted, removes the object with the specified id from the list of available animals and adds it to the list of adopted animals, and returns true if the operation was successful, false if for any reason it is not possible to perform the operation (e.g. the animal is not present in the list of available animals).
+• returnAnimal which takes as an argument an integer that represents an identifier of an animal, removes it from the list of adopted animals and adds it to the list of available animals, and returns true if the operation was successful, false if for any reason it is not possible to perform the operation (e.g. the animal is not present in the list of adopted animals).
+• printAvailable which prints on the screen the list of animals available for adoption.
+• printAdopted which prints on the screen the list of adopted animals.
+It is required to create a simple program that tests the classes listed above by providing the user with a command-line menu on the possible actions that can be performed. The choices should be at least the following:
+1) Show the list of animals available for adoption
+2) Show the list of adopted animals
+3) Add a dog by asking the user for the values at the terminal
+4) Add a cat by asking the user for the values at the terminal
+5) Print list of animals with age included in two values (with the two values included)
+6) Adopt an animal, which asks for the unique identifier of the animal to be adopted
+7) Return an animal, which asks for the unique identifier of the animal to be returned
+8) Exit the program.
+Assume that the AdoptionCenter is initially empty, or that it is populated by at least one Dog and one Cat inserted in the main of the test procedure with data of your choice.
+Delivery
+You must deliver an archive (zip, 7z, tar, rar, ...) that contains all the Java code that you have developed to meet the requirements listed above.
+If you have time, and only if you have time, you can
+• Document the code with JavaDoc, or
+• Make sure that the printing is ordered according to what is specified by the compareTo method made in the Animal class.
+----
+Biblioteca
+Descrizione:
+Si vuole realizzare una semplice biblioteca in cui sono presenti sia Libri che fumetti che CD. I libri, fumetti e CD sono estensioni di una classe base che contiene i seguenti campi:
+• Titolo
+• Autore
+• Anno
+La classe Fumetto estende la classe base e mette a memorizza oltre ai dati della classe base anche la tipologia in forma di stringa (e.g. Fantascienza, Marvel, Manga, Western,…
+La classe Libro estende la classe base con attributi come ISBN (una stringa) e un DOI (un numero intero).
+La classe CD estende la classe base con due attributi che rappresentano il numero di brani e la durata.
+La classe base implementa Comparable. Per ognuna delle classi sopra specificare devono essere messi a disposizione metodi per modificare ogni attributo e metodi per accedere ad ogni attributo. Inoltre, deve essere messo a disposizione il metodo toString per convertire la classe in stringa e poterla stampare.
+La biblioteca è vista come una classe in cui il contenuto è rappresentato con una ArrayList di elementi base che quindi contiene sia libri, che CD che fumetti. Per questa classe sono previsti i seguenti metodi:
+• addBook che richiede i campi relativi ad un libro, crea l’oggetto e lo inserisce nella biblioteca
+• addCD che richiede i campi relativi ad un CD, crea l’oggetto e lo inserisce nella biblioteca
+• addFumetto che richiede i campi relativi ad un Fumetto, crea l’oggetto e lo inserisce nella biblioteca
+• findTitle che ricerca un titolo nella biblioteca e ritorna l’oggetto relativo o nullptr se non lo ha trovato
+• getAllwithin che prende come argomento due anni e ritorna tutti gli elementi che sono compresi nei due anni specificati
+• getAllwithin che prende come argomento due stringhe e ritorna tutti gli elementi che sono compresi nelle due stringhe specificate
+• removeItems che prende come argomento un intero che rappresenta un anno e rimuove tutti gli elementi che sono dell’anno specificato
+• removeItem che prende come argomento un titolo e rimuove tutti gli elementi che hanno quel titolo e ritorna il numero di elementi rimossi.
+• getSorted che ritorna tutti gli elementi della biblioteca ordinati secondo ordinamento previsto per la classe base.
+Si richiede la realizzazione di un semplice programma che testa le classi sopra elencate fornendo all'utente un menu di scelta della riga di comando sulle possibili azioni che possono eseguire. Le scelte dovrebbero essere le seguenti:
+1) Mostra il contenuto della biblioteca
+2) Aggiungi un libro
+3) Aggiungi un CD
+4) Cerca tra due anni
+5) Cerca tra due titoli
+6) Elimina un titolo
+7) Elimina un anno
+8) Esci dal programma.
+Si assuma che la biblioteca sia inizialmente vuota.
+----
+Car Dealer
+Descrizione:
+Si richiede la realizzazione di un semplice programma che simula un database di un concessionaria automobilistica. Il database ha lo scopo di mantenere i record delle auto in vendita. Il programma dovrà fornire all'utente (rivenditore) un menu di scelta della riga di comando sulle possibili azioni che possono eseguire. Le scelte dovrebbero essere le seguenti:
+1) Mostra tutti i record di auto esistenti nel database (in qualsiasi ordine).
+2) Aggiungi un nuovo record di auto al database.
+3) Elimina un record di auto da un database.
+4) Cerca un'auto (dato il suo VIN).
+5) Mostra un elenco di auto all'interno di una determinata fascia di prezzo.
+6) Esci dal programma.
+Per la realizzazione del database si devono implementare due classi. La classe Car per rappresentare una auto, che implementa Comparable e Clonable, e la classe CarDealer che rappresenta il database.
+La classe Car dovrà avere i seguenti campi privati:
+• VIN (stringa di lunghezza 5) senza spazi
+• marca (stringa) senza spazi
+• modello (stringa) senza spazi
+• anno (numero intero)
+• chilometraggio (numero intero)
+• prezzo (numero in virgola mobile)
+La classe Car dovrà prevedere un costruttore di default (senza argomenti), ed un costruttore con tanti argomenti quanti sono i campi privati per poter inizializzare tutti i membri, e mettere a disposizione metodi pubblici per accedere/scrivere i diversi campi della classe. Inoltre dovrà essere messo a disposizione un metodo toString che ritorni una stringa secondo il seguente formato:
+String formatter = "| %-2d | %-6s | %-15s | %-15s | %-5d | %-8d | $%.2f |;
+Suggerimento: usare il metodo statico String.format della classe String con il formatter sopra specificato.
+La classe CarDealer, deve contenere il database di auto, e contiene un attributo privato di tipo ArrayList di Cars. I metodi che devono essere messi a disposizione per la classe sono:
+• Costruttore che costruisce database vuoto
+• Costruttore che prende come argomento una stringa che rappresenta un nome di un file da cui leggere i dati
+• Un metodo printAllCars che stampa a video tutte le macchine presenti nel database secondo il formato specificato da toString per la classe Car, ma con anche una leggenda che precede il tutto, e che indica il significato dei vari campi, e.g.:
++----+--------+-----------------+-----------------+-------+----------+------------+ | # | VIN | Make | Model | Year | Mileage | Price | +----+--------+-----------------+-----------------+-------+----------+------------+
+• Un metodo addCar che prende un oggetto di tipo Car come argomento e lo aggiunge al database
+• Un metodo findCar che prende una stringa come argomento che rappresenta il VIN di una macchina e ritorna un oggetto di tipo Car se lo trova, oppure nullptr se non lo trova.
+• Un metodo deleteCar che prende come argomento una stringa come argomento che rappresenta il VIN di una macchina e se lo trova lo rimuove e ritorna true, altrimenti se non lo trova ritorna false.
+• Un metodo findCarRange che prende come argomento due float m1 e m2, con m1 <= m2, e ritorna un ArrayList che contiene tutte le auto nel database che hanno un prezzo compreso nel range specificato da m1 e m2, ordinate secondo metodo compareTo della classe Car (Suggerimento, usare Collections.sort per ordinare l’ArrayList prima di ritornarlo).
+• Un metodo readFrom che prende come argomento una stringa che rappresenta il nome di un file da cui leggere i dati per popolare il database sapendo che il database è memorizzato una auto per riga secondo l’ordine dei campi della classe Car, ovvero
+632VR Toyota Camry 2005 65650 6000.00 H43SM Chevrolet Corvette 2001 98020 14999.99 83RS9 Honda Civic 1997 135600 2200.00
+Si assuma che il file sia corretto, ovvero che non ci siano parti mancanti.
+• Un metodo writeTo che prende come argomento una stringa che rappresenta il nome di un file da in cui scrivere i dati secondo il formato accettato dal metodo readFrom.
+S realizzi anche una classe di test che metta a disposizione il menù sopra specificato, assumendo di leggere i dati iniziali da un file database.txt che contiene inizialmente le tre auto sopra specificate.
+----
+Car Dealer
+Descrizione:
+Si richiede la realizzazione di un semplice programma che simula un database di un concessionaria automobilistica. Il database ha lo scopo di mantenere i record delle auto in vendita. Il programma dovrà fornire all'utente (rivenditore) un menu di scelta della riga di comando sulle possibili azioni che possono eseguire. Le scelte dovrebbero essere le seguenti:
+1) Mostra tutti i record di auto esistenti nel database (in qualsiasi ordine).
+2) Aggiungi un nuovo record di auto al database.
+3) Elimina un record di auto da un database.
+4) Cerca un'auto (dato il suo VIN).
+5) Mostra un elenco di auto all'interno di una determinata fascia di prezzo.
+6) Esci dal programma.
+Per la realizzazione del database si devono implementare due classi. La classe Car per rappresentare una auto, che implementa Comparable e Clonable, e la classe CarDealer che rappresenta il database.
+La classe Car dovrà avere i seguenti campi privati:
+• VIN (stringa di lunghezza 5) senza spazi
+• marca (stringa) senza spazi
+• modello (stringa) senza spazi
+• anno (numero intero)
+• chilometraggio (numero intero)
+• prezzo (numero in virgola mobile)
+La classe Car dovrà prevedere un costruttore di default (senza argomenti), ed un costruttore con tanti argomenti quanti sono i campi privati per poter inizializzare tutti i membri, e mettere a disposizione metodi pubblici per accedere/scrivere i diversi campi della classe. Inoltre dovrà essere messo a disposizione un metodo toString che ritorni una stringa secondo il seguente formato:
+String formatter = "| %-2d | %-6s | %-15s | %-15s | %-5d | %-8d | $%.2f |;
+Suggerimento: usare il metodo statico String.format della classe String con il formatter sopra specificato.
+La classe CarDealer, deve contenere il database di auto, e contiene un attributo privato di tipo ArrayList di Cars. I metodi che devono essere messi a disposizione per la classe sono:
+• Costruttore che costruisce database vuoto
+• Costruttore che prende come argomento una stringa che rappresenta un nome di un file da cui leggere i dati
+• Un metodo printAllCars che stampa a video tutte le macchine presenti nel database secondo il formato specificato da toString per la classe Car, ma con anche una leggenda che precede il tutto, e che indica il significato dei vari campi, e.g.:
++----+--------+-----------------+-----------------+-------+----------+------------+ | # | VIN | Make | Model | Year | Mileage | Price | +----+--------+-----------------+-----------------+-------+----------+------------+
+• Un metodo addCar che prende un oggetto di tipo Car come argomento e lo aggiunge al database
+• Un metodo findCar che prende una stringa come argomento che rappresenta il VIN di una macchina e ritorna un oggetto di tipo Car se lo trova, oppure nullptr se non lo trova.
+• Un metodo deleteCar che prende come argomento una stringa come argomento che rappresenta il VIN di una macchina e se lo trova lo rimuove e ritorna true, altrimenti se non lo trova ritorna false.
+• Un metodo findCarRange che prende come argomento due float m1 e m2, con m1 <= m2, e ritorna un ArrayList che contiene tutte le auto nel database che hanno un prezzo compreso nel range specificato da m1 e m2, ordinate secondo metodo compareTo della classe Car (Suggerimento, usare Collections.sort per ordinare l’ArrayList prima di ritornarlo).
+• Un metodo readFrom che prende come argomento una stringa che rappresenta il nome di un file da cui leggere i dati per popolare il database sapendo che il database è memorizzato una auto per riga secondo l’ordine dei campi della classe Car, ovvero
+632VR Toyota Camry 2005 65650 6000.00 H43SM Chevrolet Corvette 2001 98020 14999.99 83RS9 Honda Civic 1997 135600 2200.00
+Si assuma che il file sia corretto, ovvero che non ci siano parti mancanti.
+• Un metodo writeTo che prende come argomento una stringa che rappresenta il nome di un file da in cui scrivere i dati secondo il formato accettato dal metodo readFrom.
+S realizzi anche una classe di test che metta a disposizione il menù sopra specificato, assumendo di leggere i dati iniziali da un file database.txt che contiene inizialmente le tre auto sopra specificate.
+----
+UF06 - Programmazione orientata agli oggetti
+Esame di Programmazione Object Oriented in Java
+12 Aprile 2022 - AFP 2022/2023
+Corso di Alta Formazione "Tecnico superiore per le infrastrutture di rete, di virtualizzazione e cloud
+computing" presso L'Istituto Marconi di Rovereto
+1
+Noleggio Biciclette
+Descrizione:
+Si vuole realizzare una semplice programma per la gestione del noleggio di biciclette (Bike), che gestisce sia biciclette muscolari (MuscolarBike), che biciclette elettriche (EBike). Lo schema delle classi è illustrato nella Figura 1. Una bicicletta generica (Bike) è caratterizzata dai seguenti attributi:
+• Un id di tipo intero che rappresenta un identificativo univoco, che sia statico ed inizializzato a -1;
+• brand di tipo stringa;
+• type di tipo stringa (e.g. corsa, mountain bike, passeggio, cross country, …);
+• year di tipo intero che rappresenta l’anno di produzione;
+• size di tipo intero, che rappresenta la taglia;
+• rentNum di tipo intero che rappresenta il numero di noleggi effettuati per la bicicletta in esame.
+La classe MuscolarBike estende la classe Bike con due attributi:
+• numgearfront di tipo intero che rappresenta il numero di
+rapporti anteriori;
+• numgearback di tipo intero che rappresenta il numero di rapporti posteriori.
+La classe EBike estende la classe Bike con tre attributi:
+• engineBrand di tipo string che rappresenta la marca del motore elettrico (e.g. Bosh, Shimano,…);
+• enginePower di tipo intero che rappresenta in Watt la potenza del motore;
+• batteryPower di tipo intero che rappresenta in Wattora la capacità della batteria.
+La classe Bike implementa sia Comparable che Clonable (quindi devono essere implementati almeno i metodi equal e compareTo, con libertà di scelta su come ordinare). Oltre ai costruttori base (ovvero senza argomenti), occorre implementare (anche se il diagramma delle classi della Figura 1 non li riporta):
+- costruttori che consentano di inizializzare tutti gli attributi per la classe rispettiva (tranne l’Id che è assegnato internamente);
+- metodi per ritornare e per sovrascrivere un valore;
+- il metodo toString per convertire in stringa l’oggetto e per poterlo stampare a video.
+Il noleggio (Rental) è visto come una classe che contiene all’interno due ArrayList di Bike, che rappresentano rispettivamente le biciclette disponibili a noleggio e le biciclette attualmente noleggiate. Il costruttore inizializza queste due liste in modo che siano vuote. Per questa classe sono previsti i seguenti metodi (oltre al costruttore):
+• addMuscolarBike che richiede i campi relativi ad una bicicletta muscolare, crea l’oggetto corrispondente e lo inserisce nella lista delle biciclette disponibili per il noleggio.
+• addEBike che richiede i campi relativi ad una bicicletta elettrica, crea l’oggetto corrispondente e lo inserisce nella lista delle biciclette disponibili per il noleggio.
+• findAvailBike che riceve come argomento un intero che rappresenta l’id di una bicicletta, cerca nella lista delle biciclette a noleggio disponibili un oggetto con quell’id e ritorna l’oggetto. Se non esiste un oggetto con l’id specificato ritorna null.
+Figura 1. Diagramma delle classi.
+UF06 - Programmazione orientata agli oggetti
+Esame di Programmazione Object Oriented in Java
+12 Aprile 2022 - AFP 2022/2023
+Corso di Alta Formazione "Tecnico superiore per le infrastrutture di rete, di virtualizzazione e cloud
+computing" presso L'Istituto Marconi di Rovereto
+2
+2
+• findRentedlBike che riceve come argomento un intero che rappresenta l’id di una bicicletta, cerca nella lista delle biciclette noleggiate un oggetto con quell’id e ritorna l’oggetto. Se non esiste un oggetto con l’id specificato ritorna null.
+• getAllWithin che prende come argomento due anni (anno1, anno2) e ritorna tutti gli elementi che sono stati prodotti nei due anni specificati prendendo elementi sia da lista di biciclette a noleggio che dalla lista di biciclette noleggiate.
+• rentBike che prende come argomento un intero che rappresenta l’id della bicicletta da noleggiare, rimuove l’oggetto con l’id specificato dalla lista delle biciclette disponibili e lo aggiunge alla lista delle biciclette noleggiate, e ritorna true se operazione ha avuto successo, false se per qualunque motivo non si riesce a fare operazione (e.g. la bicicletta non è presente nella lista delle biciclette disponibili). Inoltre, questo metodo incrementa di uno il campo che rappresenta il numero di noleggi per l’oggetto per tenere traccia di quante volte la bicicletta è stata noleggiata.
+• returnBike che prende come argomento un intero che rappresenta un identificativo di una bicicletta, lo rimuove dalla lista delle biciclette noleggiate e lo aggiunge alla lista delle biciclette disponibili, e ritorna true se operazione ha avuto successo, false se per qualunque motivo non si riesce a fare operazione (e.g. la bicicletta non è presente nella lista delle biciclette noleggiate).
+• printAvailable che stampa a video la lista delle biciclette disponibili.
+• printRented che stampa a video la lista delle biciclette noleggiate.
+Si richiede la realizzazione di un semplice programma che testa le classi sopra elencate fornendo all'utente un menu di scelta della riga di comando sulle possibili azioni che possono eseguire. Le scelte dovrebbero essere le seguenti:
+1) Mostra la lista delle biciclette disponibili
+2) Mostra la lista delle biciclette noleggiate
+3) Aggiungi una MuscolarBike chiedendo i valori all’utente a terminale
+4) Aggiungi una EBike chiedendo i valori all’utente a terminale
+5) Stampa lista biciclette costruite tra due anni (con i due anni inclusi)
+6) Noleggia bicicletta, che chiede l’identificativo univoco della bicicletta da noleggiare
+7) Ritorna una bicicletta, che chiede l’identificativo univoco della bicicletta da ritornare
+8) Esci dal programma.
+Si assuma che il Noleggio sia inizialmente vuoto, o che sia popolato da almeno una EBike e una MuscolarBike inserite nel main della procedura di test con dati a proprio piacere, o invocando i metodi:
+• addMuscolarBike("Focus", "MTB", 2020, 5, 10, 2, 7)
+• addMuscolarBike("Atala", "Corsa", 2018, 3, 2, 3, 8)
+• addEBike("Focus", "MTB", 2019, 6, 4, "Bosh", 500, 10000)
+• addEBike("Bianchi", "MTB", 2022, 5, 12, "Shimano", 800, 20000)
+Consegna
+Dovete consegnare un archivio (zip, 7z, tar, rar, …) che contenga tutto il codice Java che avete sviluppato per rispondere ai requisiti sopra elencati.
+Se avete tempo, e solo se avete tempo, potete
+• Documentare il codice con JavaDoc, oppure
+• Fare in modo che la stampa avvenga ordinata secondo quanto specificato dal metodo compareTo realizzato nella classe Bike.
+----
+UF06 - Programmazione orientata agli oggetti
+Esame di Programmazione Object Oriented in Java
+5 Aprile 2023 - AFP 2023/2024
+Corso di Alta Formazione "Tecnico superiore per le infrastrutture di rete, di virtualizzazione e cloud
+computing" presso L'Istituto Marconi di Rovereto
+1
+House Ticket Services
+Descrizione:
+Si vuole realizzare un semplice programma per la gestione delle attività di assistenza tuttofare che fornisce servizi (Service), che si distinguono in lavori edili (Construction) ed elettrici (Electricity). Lo schema delle classi è illustrato nella Figura 1. Un servizio generico (Service) è caratterizzato dai seguenti attributi:
+• Un id di tipo intero che rappresenta un identificativo univoco, che sia statico ed inizializzato a -1;
+• user di tipo stringa che rappresenta il nome del richiedente;
+• worker di tipo stringa che contiene il nome dell’operaio che se ne prende carico;
+• priority di tipo intero che rappresenta la priorità (0 priorità minima, 10 massima);
+• duration di tipo intero, che rappresenta il tempo stimato in ore del lavoro;
+• workerCost di tipo double che rappresenta il costo orario dell’operaio.
+La classe Construction estende la classe Service con tre attributi:
+• cmSand di tipo double che rappresenta i metri cubi di sabba necessari;
+• cmCement di tipo double che rappresenta i metri cubi di cemento necessari;
+• cmCost di tipo double che rappresenta il costo del materiale (sia cemento che sabbia).
+La classe Electricity estende la classe Service con tre attributi:
+• mCable di tipo double che rappresenta il numero di metri di cavo da usare;
+• mCableDiameter di tipo double che rappresenta il diametro del cavo usato;
+• cableCost che rappresenta il costo al metro del cavo.
+La classe Service implementa sia Comparable che Clonable (quindi devono essere implementati almeno i metodi equal e compareTo, con libertà di scelta su come ordinare). Oltre ai costruttori base (ovvero senza argomenti), occorre implementare (anche se il diagramma delle classi della Figura 1 non li riporta):
+- costruttori che consentano di inizializzare tutti gli attributi per la classe rispettiva (tranne l’Id che è assegnato internamente, e il nome dell’operaio ed il relativo costo inizializzati rispettivamente a stringa vuota e a -1.0);
+- metodi per ritornare e per sovrascrivere le diverse variabili esemplare (tranne l’id);
+- il metodo toString per convertire in stringa l’oggetto e per poterlo stampare a video.
+La richiesta di un servizio di tuttofare è vista come una classe che contiene all’interno due ArrayList di Service, che rappresentano rispettivamente i servizi da assegnare e i servizi già erogati. Il costruttore relativo inizializza queste due liste in modo che siano vuote. Per questa classe sono previsti i seguenti metodi (oltre al costruttore):
+• addConstructionService che richiede i campi relativi ad un servizio edile, crea l’oggetto corrispondente e lo inserisce nella lista dei servizi da erogare, con nome operaio vuoto e costo 0.0.
+• addElecricityService che richiede i campi relativi ad un servizio elettrico, crea l’oggetto corrispondente e lo inserisce nella lista dei servizi da erogare con nome operaio vuoto e costo 0.0.
+• findNewService che riceve come argomento un intero che rappresenta l’id di un servizio, cerca nella lista dei servizi da erogare un oggetto con quell’id e ritorna l’oggetto. Se non esiste un oggetto con l’id specificato ritorna null.
+Figura 1. Diagramma delle classi.
+UF06 - Programmazione orientata agli oggetti
+Esame di Programmazione Object Oriented in Java
+5 Aprile 2023 - AFP 2023/2024
+Corso di Alta Formazione "Tecnico superiore per le infrastrutture di rete, di virtualizzazione e cloud
+computing" presso L'Istituto Marconi di Rovereto
+2
+• findFinishedService che riceve come argomento un intero che rappresenta l’id di un servizio, cerca nella lista dei servizi già erogati un oggetto con quell’id e ritorna l’oggetto. Se non esiste un oggetto con l’id specificato ritorna null.
+• getAllWithin che prende come argomento due priorità (priority1, priority2) e ritorna tutti i servizi che hanno una priorità compresa nei due valori specificati prendendo elementi sia da lista dei servizi da erogare che da quelli già erogati.
+• serveService che prende come argomento un intero che rappresenta l’id di un servizio da erogare, una stringa che rappresenta il nome dell’operaio che si prende in carico del lavoro, e il suo costo orario, rimuove l’oggetto con l’id specificato dalla lista dei servizi da assegnare, modifica il nome dell’operaio e il relativo costo orario con quanto specificato e lo aggiunge alla lista dei servizi già erogati, e ritorna true se operazione ha avuto successo, false se per qualunque motivo non si riesce a fare operazione (e.g. l’id del servizio non è presente nella lista dei servizi erogabili).
+• getCost che prende come argomento un identificativo di un servizio erogato e ritorna il costo complessivo del servizio (sommando i diversi costi), e ritorna -1 se l’id non esiste.
+• printAvailable che stampa a video la lista dei servizi da assegnare.
+• printServed che stampa a video la lista dei servizi già erogati.
+Si richiede la realizzazione di un semplice programma di test delle classi sopra elencate fornendo all'utente un menu di scelta della riga di comando sulle possibili azioni che possono eseguire. Le scelte dovrebbero essere almeno le seguenti:
+1) Mostra la lista dei servizi da assegnare
+2) Mostra la lista dei servizi assegnati
+3) Aggiungi un servizio edile chiedendo i valori all’utente a terminale
+4) Aggiungi un servizio elettrico chiedendo i valori all’utente a terminale
+5) Stampa lista dei servizi con priorità inclusa in due valori
+6) Stampa costo che chiede un identificativo e stampa il costo relativo
+7) Assegna un servizio ad un operaio, che chiede l’identificativo univoco di un servizio e il nome dell’operaio
+8) Esci dal programma.
+Si assuma che quando il programma parte non siano presenti né richieste di servizi, né servizi già erogati, o che sia popolato da almeno un servizio edile e uno elettrico inserite nel main della procedura di test con dati a proprio piacere, o invocando i metodi:
+• addConstructionService ("Marco", 3, 12.5, 44.25, 25.2, 5.5)
+• addConstructionService ("Andrea", 7, 35, 133.0, 105.1, 9.2)
+• addElectricityService ("Giovanni", 10, 2.5, 4.25, 1.5, 15.0)
+• addElectricityService ("Romeo", 4, 22.5, 34.75, 2.5, 18.5)
+Consegna
+Dovete consegnare un archivio (zip, 7z, tar, rar, …) che contenga tutto il codice Java che avete sviluppato per rispondere ai requisiti sopra elencati. L’archivio dovrà avere il vostro nome e congnome, e.g. MarcoRoveri.zip.
+Se avete tempo, e solo se avete tempo, potete
+• Documentare il codice con JavaDoc, oppure
+• Fare in modo che le stampe avvengano in modo ordinato secondo quanto specificato dal metodo compareTo realizzato nella classe Services.

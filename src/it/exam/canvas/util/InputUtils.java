@@ -4,9 +4,23 @@ import java.util.Objects;
 import java.util.Scanner;
 
 /**
- * Utility basilari per input tipizzato da terminale.
- * In questo canvas sono opzionali (Registry ha già dei reader minimi),
- * ma puoi usarle in App per input più chiari.
+ * UTILITY PER INPUT DA TERMINALE
+ *
+ * Classe di utilità per leggere input dall'utente con validazione.
+ * Queste utility sono già implementate e possono essere usate così come sono.
+ *
+ * METODI DISPONIBILI:
+ * - readString(Scanner, prompt) : legge una stringa
+ * - readInt(Scanner, prompt) : legge un intero con validazione
+ * - readDouble(Scanner, prompt) : legge un double con validazione
+ * - readBoolean(Scanner, prompt) : legge un boolean (true/false)
+ *
+ * UTILIZZO:
+ * Scanner sc = new Scanner(System.in);
+ * String nome = InputUtils.readString(sc, "Inserisci nome: ");
+ * int eta = InputUtils.readInt(sc, "Inserisci età: ");
+ * double prezzo = InputUtils.readDouble(sc, "Inserisci prezzo: ");
+ * boolean flag = InputUtils.readBoolean(sc, "Inserisci true/false: ");
  */
 public final class InputUtils {
     private InputUtils() {}

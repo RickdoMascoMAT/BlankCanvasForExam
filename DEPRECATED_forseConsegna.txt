@@ -1,0 +1,34 @@
+Gestione utenti e ruoli
+Implementare le classi Utente, Cliente, Dipendente, Amministratore con attributi e metodi indicati (logged, email, password, sospeso, ecc.).​
+
+Implementare la registrazione: verifica email univoca, verifica email reale con conferma, creazione password e verifica password sicura.​
+
+Implementare il login/logout: inserimento email e password, verifica email registrata, verifica password corretta, recupero password (password dimenticata + modifica credenziali).​
+
+Prenotazioni visite e taxi
+Implementare la classe Prenotazione con dataVisita, pagamento, numeroPostiPrenotati e riferimento opzionale a ServizioTaxi.​
+
+Per il Cliente: funzioni di visualizzazione giorni e orari disponibili, creazione nuova prenotazione, gestione/cancellazione/modifica prenotazioni esistenti.​
+
+Implementare il flusso di Prenotazione TAXI acqueo: scelta indirizzo di partenza, scelta se andata/ritorno, aggiunta del servizio taxi alla prenotazione.​
+
+Gestione disponibilità, prezzi e pagamenti
+Implementare la classe ListaDisponibilità con giorniApertura e prezzo associato (classe Prezzo con amount/valuta).​
+
+Per il Dipendente: funzionalità per modificare giorni di apertura e orari di apertura, aggiornare il prezzo delle visite.​
+
+Implementare la classe Pagamento (importo, valuta, data, metodo, completato) e il flusso di scelta tipo di pagamento, pagamento online tramite PayPal e scelta del pagamento durante la visita.​
+
+Statistiche e gestione amministrativa
+Implementare la classe Statistica con tipo, contenuto e lista utenti partecipanti.​
+
+Per il Dipendente: creazione nuova statistica, modifica statistiche esistenti, aggiunta tipo statistica, modifica contenuto, aggiunta utenti partecipanti, lettura delle statistiche effettuate.​
+
+Per l’Amministratore: visualizzazione del log di tutte le azioni, sospensione account di clienti malevoli (campo sospeso in Cliente + use case sospensione account).​
+
+Log e sicurezza
+Implementare la classe Log (utente, azione) e ListaLog con array di Log e metodo RegistraLog() per tutte le azioni rilevanti (login, registrazione, prenotazioni, pagamenti, modifiche, sospensioni).​
+
+Integrare la generazione e visualizzazione dei log: dipendente che effettua statistiche leggendo i log, amministratore che visualizza tutti i log.​
+
+Prevedere una funzione di “Aggiunta AI Log” (analisi automatica dei log per individuare comportamenti malevoli o statistiche aggiuntive) collegata al sistema di log.
